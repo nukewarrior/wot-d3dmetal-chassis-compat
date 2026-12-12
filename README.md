@@ -10,6 +10,8 @@
 >
 > 用户可以把本仓库地址交给 Codex 或其他具备本地文件访问能力的 AI，让 AI 检查用户自己的客户端资源，并为该客户端生成适配的 `.wotmod`。本仓库不分发游戏资源，也不承诺一个补丁适用于所有服务器或版本。
 
+[English](#english) · [可直接复制的中英文提示词](AI_PROMPT.md)
+
 ## 快速开始：把仓库交给 AI
 
 把下面的仓库地址和提示词交给 Codex 等 AI：
@@ -24,6 +26,8 @@ https://github.com/nukewarrior/wot-d3dmetal-chassis-compat
 ```
 
 AI 必须能够访问本机游戏文件并运行必要的分析/构建命令。仅能阅读网页的聊天模式无法直接扫描本地客户端；这种情况下，AI 应先说明需要用户提供哪些非版权敏感的元数据或小型样本，而不是假装已经完成分析。
+
+仓库提供[清单式构建工具](tools/README.md)：本地 AI 先核实资源及顶点布局、生成清单，工具再验证并打包。工具已通过合成数据测试，未在真实客户端实测，不会自动识别游戏资源。
 
 ## 已验证的技术基准
 
@@ -63,7 +67,7 @@ AI 必须能够访问本机游戏文件并运行必要的分析/构建命令。�
 
 | 客户端 | 状态 |
 |---|---|
-| 国服 2.4.2.1 build 1013 | **已验证**：6,761 个底盘资源；同一回放确认轮组位置和旋转动画恢复 |
+| 国服 2.4.2.1 build 1013 | 参考包覆盖 6,761 个布局已检查的资源；仅在同一回放中实测受测轮组 |
 | 国服其他版本 | 未验证；必须重新扫描资源 |
 | 欧服 / 美服 / 亚服及其他区域 | 未验证；不能仅凭版本号相同推断资源兼容 |
 | 其他 CrossOver / D3DMetal 版本 | 未验证 |
@@ -137,4 +141,4 @@ Only the CN 2.4.2.1 build 1013 client has been validated. Other regions, client 
 
 The custom workaround has not been reviewed or endorsed by Wargaming. This repository does not guarantee compliance with every regional fair-play policy or guarantee zero account risk. Do not upload or redistribute game assets, GPU captures, or generated multi-gigabyte mods through this repository.
 
-See [AGENTS.md](AGENTS.md), [AI_PROMPT.md](AI_PROMPT.md), and the documents linked above before building a patch.
+Start with the [English prompt](AI_PROMPT.md#english), [local workflow](docs/AI_WORKFLOW.md#english), and [builder instructions](tools/README.md#english). The builder works from a verified manifest; it does not scan the installation itself. It passed synthetic tests, not a live-client integration test.

@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.wotmod
+*.wotmod.disabled
+*.pkg
+*.primitives_processed
+*.gputrace
+*.wotreplay
+/stage/
+/local-manifest*.json
