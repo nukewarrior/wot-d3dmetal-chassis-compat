@@ -61,7 +61,7 @@ In the GPU capture and Metal intermediate code from the reference environment:
 
 For example, the weight bytes `00 00 FF 00` are incorrectly read as `(0, 0, 1)` instead of `(1, 0, 0)`.
 
-The reference workaround mirrors the second byte into the unused first byte of the confirmed weight field:
+The reference workaround mirrors byte 2 into the unused byte 0 (zero-based offsets) of the confirmed weight field:
 
 ```text
 Before: 00 00 FF 00
@@ -71,6 +71,12 @@ After:  FF 00 FF 00
 This preserves the original weight byte while making the current incorrect `(0, 1)` read path produce the intended first two weight components. It does not modify bone indices, bone matrices, shaders or animation logic.
 
 See [docs/ROOT_CAUSE.md](docs/ROOT_CAUSE.md) for details.
+
+## Upstream bug reports
+
+This D3DMetal rendering issue has been reported to Apple and CodeWeavers, including an analysis of the issue and standalone reproduction results.
+
+An upstream fix has not yet been confirmed. This project provides a temporary compatibility workaround. Once an upstream fix becomes available, retest without the mod before deciding whether to retire the local patch.
 
 ## Compatibility status
 
