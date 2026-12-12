@@ -10,7 +10,13 @@
 >
 > 用户可以把本仓库地址交给 Codex 或其他具备本地文件访问能力的 AI，让 AI 检查用户自己的客户端资源，并为该客户端生成适配的 `.wotmod`。本仓库不分发游戏资源，也不承诺一个补丁适用于所有服务器或版本。
 
-[English](#english) · [可直接复制的中英文提示词](AI_PROMPT.md)
+<p align="center">
+  <strong>简体中文</strong> · <a href="README.en.md">English</a>
+</p>
+
+<p align="center">
+  <a href="AI_PROMPT.md">可直接复制的中英文提示词 / Copyable AI prompt</a>
+</p>
 
 ## 快速开始：把仓库交给 AI
 
@@ -105,40 +111,3 @@ AI 必须能够访问本机游戏文件并运行必要的分析/构建命令。�
 - [docs/TESTING.md](docs/TESTING.md)：静态校验、回放验证和回滚
 - [docs/PRIVACY_AND_LEGAL.md](docs/PRIVACY_AND_LEGAL.md)：游戏资源、隐私和规则边界
 - [tools/README.md](tools/README.md)：当前工具状态
-
----
-
-# English
-
-This repository documents an AI-assisted workaround for a World of Tanks chassis/road-wheel skinning issue observed on macOS through CrossOver with the D3DMetal backend.
-
-Give this repository URL to Codex or another coding agent with access to the local game installation. The agent should inspect the user's own client resources, verify whether the same vertex-attribute issue exists, and build a client-specific `.wotmod`.
-
-This is **not** a prebuilt universal patch. The repository does not contain or redistribute World of Tanks assets.
-
-## Verified reference environment
-
-- Apple M5
-- macOS 27.2.1 (26B131)
-- CrossOver Preview 20261211
-- D3DMetal 4.0b4
-- D3D11 Feature Level 11_0
-- World of Tanks CN 2.4.2.1, build 1013
-- 6,761 chassis resources scanned
-- Reference output: `local.d3dmetal_chassis_weights_1.0.0.wotmod`, approximately 2.4 GB
-
-## Confirmed reference workaround
-
-The captured Metal input path read the two-component `BLENDWEIGHT` attribute from byte channels `(0, 1)`, while the inspected resource layout required `(2, 1)`. For the confirmed one-bone weight pattern `00 00 FF 00`, mirroring byte 2 into the unused byte 0 produces `FF 00 FF 00`.
-
-The workaround preserves the original weight byte, bone indices, bone matrices, shaders, and animation data. It is valid only after an agent independently verifies the same layout and semantics in the target client.
-
-## Compatibility
-
-Only the CN 2.4.2.1 build 1013 client has been validated. Other regions, client builds, and D3DMetal versions are unverified. A matching version string is not proof that the underlying assets are identical.
-
-## Safety and legal boundaries
-
-The custom workaround has not been reviewed or endorsed by Wargaming. This repository does not guarantee compliance with every regional fair-play policy or guarantee zero account risk. Do not upload or redistribute game assets, GPU captures, or generated multi-gigabyte mods through this repository.
-
-Start with the [English prompt](AI_PROMPT.md#english), [local workflow](docs/AI_WORKFLOW.md#english), and [builder instructions](tools/README.md#english). The builder works from a verified manifest; it does not scan the installation itself. It passed synthetic tests, not a live-client integration test.
