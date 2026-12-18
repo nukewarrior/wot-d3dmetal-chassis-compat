@@ -1,13 +1,13 @@
-# WoT D3DMetal Chassis Compatibility
-
-<p align="center">
-  <strong>《坦克世界》macOS / CrossOver / D3DMetal 底盘轮组兼容性修复</strong><br>
-  <sub>面向本地 AI 编程代理的故障验证与客户端专用打包工作流</sub>
-</p>
-
-<p align="center">
-  <a href="#quick-start">快速开始</a> · <a href="#mechanism">故障与修复</a> · <a href="#compatibility">兼容性</a> · <a href="#docs">文档</a> · <a href="README.en.md">English</a>
-</p>
+<div align="center">
+  <h1>WoT D3DMetal Chassis Compatibility</h1>
+  <p>
+    <strong>《坦克世界》macOS / CrossOver / D3DMetal 底盘轮组兼容性修复</strong><br>
+    <sub>面向本地 AI 编程代理的故障验证与客户端专用打包工作流</sub>
+  </p>
+  <p>
+    <a href="#quick-start">快速开始</a> · <a href="#mechanism">故障与修复</a> · <a href="#compatibility">兼容性</a> · <a href="#docs">文档</a> · <a href="README.en.md">English</a>
+  </p>
+</div>
 
 > **说明**：本仓库不提供可直接下载的通用补丁，也不分发游戏资源。它记录故障证据、验证步骤和清单式打包工具，供能访问本机游戏文件的本地 AI 编程代理，为特定客户端生成 `.wotmod`。
 

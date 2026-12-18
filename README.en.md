@@ -1,13 +1,13 @@
-# WoT D3DMetal Chassis Compatibility
-
-<p align="center">
-  <strong>World of Tanks chassis road-wheel workaround for macOS / CrossOver / D3DMetal</strong><br>
-  <sub>An evidence-based diagnosis and client-specific build workflow for local coding agents</sub>
-</p>
-
-<p align="center">
-  <a href="#quick-start">Quick start</a> · <a href="#mechanism">Mechanism</a> · <a href="#compatibility">Compatibility</a> · <a href="#docs">Docs</a> · <a href="README.md">简体中文</a>
-</p>
+<div align="center">
+  <h1>WoT D3DMetal Chassis Compatibility</h1>
+  <p>
+    <strong>World of Tanks chassis road-wheel workaround for macOS / CrossOver / D3DMetal</strong><br>
+    <sub>An evidence-based diagnosis and client-specific build workflow for local coding agents</sub>
+  </p>
+  <p>
+    <a href="#quick-start">Quick start</a> · <a href="#mechanism">Mechanism</a> · <a href="#compatibility">Compatibility</a> · <a href="#docs">Docs</a> · <a href="README.md">简体中文</a>
+  </p>
+</div>
 
 > **Note**: This repository does not ship a universal patch or game assets. It provides failure evidence, verification steps and a manifest-based builder so a local coding agent with access to your game installation can produce a client-specific `.wotmod`.
 
