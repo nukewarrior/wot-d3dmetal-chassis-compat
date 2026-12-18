@@ -36,6 +36,8 @@ The agent must be able to access local game files and run the required analysis/
 
 The repository includes a [manifest-based builder](tools/README.md). A local agent must verify the resources and vertex layout and create a manifest before using it. The builder has passed synthetic-data tests; it has not been tested against a live client and does not discover game resources automatically.
 
+**Large builds split automatically.** The builder disables ZIP64 and caps each archive at 1.8 GiB. Install and remove all listed files together. Keep older builds separate.
+
 ## Verified technical reference
 
 | Item | Verified environment |
@@ -48,7 +50,7 @@ The repository includes a [manifest-based builder](tools/README.md). A local age
 | Game client | World of Tanks CN 2.4.2.1, build 1013 |
 | Resources scanned | 6,761 chassis resources |
 | Reference package | `local.d3dmetal_chassis_weights_1.0.0.wotmod` |
-| Reference package size | Approximately 2.4 GB |
+| Reference package size | 2.37 GiB (classic ZIP) |
 
 ### Confirmed failure mechanism
 
@@ -83,6 +85,7 @@ An upstream fix has not yet been confirmed. This project provides a temporary co
 | Client | Status |
 |---|---|
 | CN 2.4.2.1 build 1013 | Reference package covers 6,761 resources that passed layout checks; only the affected wheels in one replay were visually tested |
+| CN 2.4.2.2 | A local test passed with 6,757 resources across two classic ZIP archives. See [compatibility notes](docs/COMPATIBILITY.md). |
 | Other CN builds | Unverified; resources must be rescanned |
 | EU / NA / ASIA and other regions | Unverified; matching version numbers do not prove identical resources |
 | Other CrossOver / D3DMetal versions | Unverified |
